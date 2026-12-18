@@ -36,18 +36,18 @@ vec3 particles(vec2 p){
     float dm=length(ppos-uMouse);
     float boost=exp(-dm*dm*46.);
     float hh=h21(id*1.7+z);
-    float isBio=step(.58,hh);
+    float isBio=step(.58,hh)*(1.-step(.5,z));
     float pulse=.5+.5*sin(uTime*(.5+hh*2.)+hh*40.);
 
-    vec3 bc=mix(vec3(.15,.85,1.),vec3(.95,.3,.9),step(.72,hh));
-    bc=mix(bc,vec3(.45,.4,1.),step(.86,hh));
-    bc=mix(bc,vec3(.3,1.,.78),step(.95,hh));
+    vec3 bc=mix(vec3(.38,.78,.92),vec3(.82,.5,.85),step(.72,hh));
+    bc=mix(bc,vec3(.5,.52,.92),step(.86,hh));
+    bc=mix(bc,vec3(.45,.88,.78),step(.95,hh));
     vec3 sc=vec3(.74,.88,1.)*uSnowI;
     vec3 star=mix(vec3(.75,.88,1.),vec3(1.,.88,.68),step(.6,r.y))*(.55+.45*sin(uTime*(1.+hh*3.)+hh*60.));
 
-    vec3 c=sc*uSnow*(1.+boost*1.6);
-    c=mix(c,bc*(.3+.7*pulse)*(1.+boost*5.)*(1.+uVel*5.),isBio*uBio);
-    c=mix(c,star*(1.4+boost*2.),uStar);
+    vec3 c=sc*uSnow*(1.+boost*1.6)*mix(1.,.5,z);
+    c=mix(c,bc*(.25+.6*pulse)*(1.+boost*4.)*(1.+uVel*4.),isBio*uBio);
+    c=mix(c,star*(1.4+boost*2.)*mix(1.,.3,z),uStar);
     acc+=c*a;
   }
   return acc;
