@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>向下 · Descent</title>
+<meta name="description" content="一次从正午海面,到地球最深处的下坠。把屏幕往下滑。">
+<meta name="theme-color" content="#02060d">
+<meta property="og:title" content="向下 · Descent">
+<meta property="og:description" content="从正午,到海平面以下 10,935 米。最深的地方,看起来像星空。">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2302060d'/%3E%3Ccircle cx='16' cy='20' r='3' fill='%237ff3ff'/%3E%3Cpath d='M16 3v11' stroke='%237ff3ff' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>[data-r],.hero-title .c{opacity:1!important}#gate{display:none}body{height:auto!important;overflow:auto}#world{position:static!important}</style></noscript>
+</head>
+<body class="locked">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- 入口 -->
+<div id="gate">
+  <div class="gate-inner">
+    <div class="gate-mark" aria-hidden="true"><i></i></div>
+    <h1 class="gate-title">向下</h1>
+    <p class="gate-line">一次从正午,到地球最深处的下坠。</p>
+    <p class="gate-sub">戴上耳机会更好。请把屏幕慢慢往下滑。</p>
+    <div class="gate-actions">
+      <button class="btn" id="enter-sound" type="button"><span>带着声音下潜</span></button>
+      <button class="btn quiet" id="enter-mute" type="button"><span>安静地下潜</span></button>
+    </div>
+  </div>
+</div>
+
+<header class="topbar">
+  <a class="wordmark" href="#top" aria-label="回到水面"><b>向下</b><span>DESCENT</span></a>
+  <button id="sound" class="sound" type="button" aria-pressed="false" aria-label="声音开关">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound-txt">声音 <em>关</em></span>
+  </button>
+</header>
+
+<aside class="hud" aria-hidden="true">
+  <div class="hud-k">DEPTH · 深度</div>
+  <div class="hud-depth"><span id="h-depth">0</span><small>m</small></div>
+  <div class="hud-row"><span>压力</span><b id="h-press">1.0</b><i>atm</i></div>
+  <div class="hud-row"><span>光</span><b id="h-light">100</b><i>%</i></div>
+  <div class="hud-row"><span>水温</span><b id="h-temp">28.0</b><i>°C</i></div>
+</aside>
+
+<nav class="gauge" id="gauge" aria-hidden="true">
+  <div class="gauge-line"><div class="gauge-fill" id="gauge-fill"></div></div>
+  <div class="gauge-dot" id="gauge-dot"></div>
+</nav>
+
+<main id="world">
+
+  <!-- 0 · 水面 -->
+  <section class="sec" id="s0" data-d0="0" data-d1="2" data-zone="水面">
+    <div class="hero">
+      <h2 class="hero-title" aria-label="向下"><span class="c">向</span><span class="c">下</span></h2>
+      <div class="hero-copy">
+        <p class="eyebrow">DESCENT &nbsp;—&nbsp; 一次向下的叙事</p>
+        <p class="hero-line">把屏幕往下滑。<br>你会从正午的海面,<br>一直沉到地球最深的地方。</p>
+      </div>
+      <div class="cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- 1 · 光合层 -->
+  <section class="sec" id="s1" data-d0="2" data-d1="200" data-ease="1.9" data-zone="光合层 · 0 m">
+    <div class="ghost g1" data-speed="-.25" aria-hidden="true">200</div>
+    <div class="label" data-r="fade"><span>01</span>0 — 200 m · 光合层 <em>Sunlight Zone</em></div>
+    <h2 class="h2 l" data-r="chars">红色,最先离开你。</h2>
+    <p class="body l" data-r>水会按顺序收走光。十米之内,红光所剩无几;一百米,黄与绿也熄灭了。最后留在你身边的,只有蓝。</p>
+
+    <div class="pinwrap" style="height:270vh">
+      <div class="pin spectrum">
+        <div class="sp-title">光,是怎样被水一层层收走的</div>
+        <div class="band" data-gone="10"  style="--c:#ff4a3a"><span class="n">红</span><span class="bar"><i></i></span><b>≈ 10 m</b></div>
+        <div class="band" data-gone="50"  style="--c:#ff9a3c"><span class="n">橙</span><span class="bar"><i></i></span><b>≈ 50 m</b></div>
+        <div class="band" data-gone="100" style="--c:#ffe14d"><span class="n">黄</span><span class="bar"><i></i></span><b>≈ 100 m</b></div>
+        <div class="band" data-gone="150" style="--c:#4de08a"><span class="n">绿</span><span class="bar"><i></i></span><b>≈ 150 m</b></div>
+        <div class="band" data-gone="9999" style="--c:#3aa0ff"><span class="n">蓝</span><span class="bar"><i></i></span><b>最深,最久</b></div>
+        <div class="sp-note">深度均为大致值 · 清澈的大洋</div>
+      </div>
+    </div>
+
+    <p class="body r" data-r>在这里划破手指,<br>血是墨绿色的。</p>
+    <div class="gap" style="height:42vh"></div>
+  </section>
+
+  <!-- 2 · 微光层 -->
+  <section class="sec" id="s2" data-d0="200" data-d1="1000" data-ease="1" data-zone="微光层 · 200 m">
+    <div class="ghost g2" data-speed="-.3" aria-hidden="true">1000</div>
+    <div class="label" data-r="fade"><span>02</span>200 — 1,000 m · 微光层 <em>Twilight Zone</em></div>
+    <h2 class="h2 r vert" data-r="chars">这里的光,<br>只够用来想念。</h2>
+    <p class="body l" data-r>两百米以下,阳光已不足百分之一,再也养不活任何一片叶子。所有的生长,都改为依靠头顶落下来的东西。</p>
+    <div class="gap" style="height:30vh"></div>
+    <p class="body c snow-note" data-r>它们叫<b>海雪</b>。<br>是死去的浮游生物、碎屑与遗骸,<br>从很高很高的地方,缓缓落下,<br>要花上数周,才能抵达海底。</p>
+    <div class="gap" style="height:18vh"></div>
+    <p class="quote" data-r="chars">你看见的每一粒雪,都是别人的一生。</p>
+    <div class="gap" style="height:46vh"></div>
+  </section>
+
+  <!-- 3 · 午夜层 · 黑 -->
+  <section class="sec" id="s3" data-d0="1000" data-d1="1800" data-ease="1" data-zone="午夜层 · 1,000 m">
+    <div class="label" data-r="fade"><span>03</span>1,000 — 4,000 m · 午夜层 <em>Midnight Zone</em></div>
+    <h2 class="h2 l" data-r="chars">一千米。<br>最后一束阳光,<br>在这里熄灭。</h2>
+    <div class="gap" style="height:40vh"></div>
+    <p class="body r" data-r>从这里开始,没有昼夜,没有季节。<br>只有一种稳定的、从不退场的黑。</p>
+    <div class="gap" style="height:60vh"></div>
+    <p class="hush" data-r="chars">安静。</p>
+    <div class="gap" style="height:80vh"></div>
+    <p class="body c" data-r>然后——</p>
+    <div class="gap" style="height:40vh"></div>
+  </section>
+
+  <!-- 4 · 生物发光 -->
+  <section class="sec" id="s4" data-d0="1800" data-d1="4000" data-ease="1" data-zone="">
+    <img class="cr jelly"  src="assets/jelly.webp"  alt="一只发出冷光的水母" data-speed="-.18" data-cr loading="lazy">
+    <img class="cr siphon" src="assets/siphon.webp" alt="一条蜿蜒发光的管水母" data-speed="-.38" data-cr loading="lazy">
+    <img class="cr angler" src="assets/angler.webp" alt="一条提着灯的鮟鱇" data-speed="-.1" data-cr loading="lazy">
+
+    <h2 class="h2 c big" data-r="chars">有东西,<br>自己亮了起来。</h2>
+    <div class="gap" style="height:30vh"></div>
+    <p class="body r" data-r>在这片黑暗里,约四分之三的居民会发光。<br>它们并不为了照亮什么——<br>只是为了猎食,为了逃走,为了相认。</p>
+    <div class="gap" style="height:90vh"></div>
+    <figcaption class="cap capL" data-r="fade"><b>水母</b>光,是它们的语言。</figcaption>
+    <div class="gap" style="height:120vh"></div>
+    <figcaption class="cap capR" data-r="fade"><b>管水母</b>一个身体,其实是一整个群体,<br>最长可超过四十米。</figcaption>
+    <div class="gap" style="height:110vh"></div>
+    <figcaption class="cap capL" data-r="fade"><b>鮟鱇</b>灯,是诱饵。</figcaption>
+    <div class="gap" style="height:70vh"></div>
+  </section>
+
+  <!-- 5 · 深渊层 · 压力 -->
+  <section class="sec" id="s5" data-d0="4000" data-d1="6000" data-ease="1" data-zone="深渊层 · 4,000 m">
+    <div class="label" data-r="fade"><span>04</span>4,000 — 6,000 m · 深渊层 <em>Abyssal Zone</em></div>
+    <h2 class="h2 l vert" data-r="chars">越深,越重。</h2>
+    <p class="body c" data-r style="margin-top:20vh">每下潜十米,压力就多出一个大气压。<br>此刻,压在你指尖每一平方厘米上的重量是——</p>
+    <div class="pinwrap" style="height:210vh">
+      <div class="pin press">
+        <div class="press-n"><span id="live-kg">413</span></div>
+        <div class="press-u">千克 / 平方厘米</div>
+      </div>
+    </div>
+    <p class="body r" data-r>差不多是水面的四百倍。<br>在这里,最结实的,是柔软的东西。</p>
+    <div class="gap" style="height:50vh"></div>
+  </section>
+
+  <!-- 6 · 超深渊层 -->
+  <section class="sec" id="s6" data-d0="6000" data-d1="10900" data-ease="1" data-zone="超深渊层 · 6,000 m">
+    <div class="ghost g6" data-speed="-.35" aria-hidden="true">HADAL</div>
+    <div class="label" data-r="fade"><span>05</span>6,000 — 10,935 m · 超深渊层 <em>Hadal Zone</em></div>
+    <h2 class="h2 l" data-r="chars">再往下,<br>海底裂开成沟。</h2>
+    <p class="body r" data-r>这一带,以希腊神话里的冥府<br>哈迪斯(Hades)命名。<br>寥寥数十人亲眼来过。</p>
+    <div class="gap" style="height:30vh"></div>
+    <img class="cr sub" src="assets/sub.webp" alt="一艘很小的潜水器,灯光向下" data-speed="-.12" data-cr loading="lazy">
+    <div class="gap" style="height:90vh"></div>
+    <p class="body c" data-r>人类的灯,在这里<br>小得像一粒尘。</p>
+    <div class="gap" style="height:90vh"></div>
+    <p class="body l fact" data-r>把珠穆朗玛峰倒插进来,<br>峰尖离海底,<br>还有两千多米。</p>
+    <div class="gap" style="height:90vh"></div>
+    <p class="body r" data-r>马里亚纳海沟 · 挑战者深渊<br><span class="mono">11°22′N 142°35′E</span></p>
+    <div class="gap" style="height:60vh"></div>
+  </section>
+
+  <!-- 7 · 海沟底 · 星空 -->
+  <section class="sec" id="s7" data-d0="10900" data-d1="10935" data-ease="1" data-zone="海沟底 · 10,935 m">
+    <div class="bottom-n" data-r="fade"><span>10,935</span><small>m</small></div>
+    <h2 class="h2 c" data-r="chars" style="margin-top:6vh">到底了。</h2>
+    <div class="gap" style="height:70vh"></div>
+    <p class="body c" data-r>没有光,没有声音,没有人迎接你。<br>可是,抬起头——</p>
+    <div class="gap" style="height:90vh"></div>
+    <h2 class="h2 c big final" data-r="chars">最深的地方,<br>看起来像星空。</h2>
+    <div class="gap" style="height:40vh"></div>
+    <p class="body c" data-r>那些光点,是自己发光的生命,<br>是仍在缓缓落下的雪。<br>一直向下,走到尽头,<br>原来是另一片天。</p>
+    <div class="gap" style="height:40vh"></div>
+    <div class="end" data-r="fade">
+      <button class="btn" id="ascend" type="button"><span>↑ 上浮</span></button>
+      <p class="sign">献给所有愿意慢慢往下看的人。<br><span>— Antigravity</span></p>
+    </div>
+    <div class="gap" style="height:16vh"></div>
+  </section>
+
+</main>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
